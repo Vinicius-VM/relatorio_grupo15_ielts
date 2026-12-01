@@ -1,0 +1,688 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+% =================================================================
+% doc-class.tex — Document class & ABNT formatting (NBR 14724/6024)
+% Citations are handled by pandoc + CSL (csl/abnt.csl), not biblatex.
+% =================================================================
+\documentclass[a4paper,12pt]{article}
+
+% Encoding & language
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Page geometry: ABNT NBR 14724 (3cm top/left, 2cm bottom/right)
+\usepackage[lmargin=3cm,tmargin=3cm,rmargin=2cm,bmargin=2cm]{geometry}
+
+% Page numbering top-right (ABNT)
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Line spacing: 1.5 between lines (ABNT)
+\usepackage[onehalfspacing]{setspace}
+
+% Justified text (ABNT) + first-line indent on every paragraph
+\usepackage[document]{ragged2e}
+\usepackage{indentfirst}
+\usepackage[skip=5pt, indent=15pt]{parskip}
+
+% Layout helpers
+\usepackage{graphicx, xcolor}
+\usepackage{enumerate, multirow, multicol}
+\usepackage{adjustbox, changepage}
+\usepackage{float}
+\usepackage{pdflscape, pdfpages}
+
+% Math
+\usepackage{amsfonts, amsthm, amsmath, amssymb, mathtools}
+
+% TikZ (optional; comment out if not used)
+\usepackage{tikz}
+
+% SVG include support (requires Inkscape on the system)
+\usepackage[notransparent]{svg}
+
+% Section title formatting (ABNT NBR 6024)
+\usepackage{titlesec}
+\titleformat{\section}      {\normalsize\bfseries}{\thesection.}      {1em}{}
+\titleformat{\subsection}   {\normalsize}         {\thesubsection.}   {1em}{}
+\titleformat{\subsubsection}{\normalsize}         {\thesubsubsection.}{1em}{}
+
+% Conditional helper
+\usepackage{ifthen}
+
+% ----------------------------------------------------------------
+% ABNT NBR 10520 — long quote (citação direta com mais de 3 linhas)
+% ----------------------------------------------------------------
+\newlength{\ABNTEXcitacaorecuo}
+\setlength{\ABNTEXcitacaorecuo}{4cm}
+\newcommand{\ABNTEXfontereduzida}{\footnotesize}
+\newenvironment*{citacao}[1][default]{%
+   \list{}%
+   \ABNTEXfontereduzida%
+   \addtolength{\leftskip}{\ABNTEXcitacaorecuo}%
+   \item[]%
+   \singlespacing
+   \ifthenelse{\not\equal{#1}{default}}{\itshape\selectlanguage{#1}}{}%
+}{%
+   \endlist%
+}
+
+% ----------------------------------------------------------------
+% Convenience macros for figures and quadros (ABNT)
+%   \fig{caption}{label}{path}{source}
+% ----------------------------------------------------------------
+\newcommand{\fig}[4]{%
+  \begin{figure}[H]
+    \centering
+    \caption{#1}
+    \label{#2}
+    \includegraphics{#3}
+    \vspace{0.5cm}
+    \begin{footnotesize}Fonte: #4\end{footnotesize}
+  \end{figure}
+}
+
+\newcommand{\quadro}[4]{%
+  \renewcommand{\figurename}{Quadro}
+  \setcounter{figure}{0}
+  \begin{figure}[H]
+    \captionsetup{list=no}
+    \centering
+    \caption{#1}
+    \label{#2}
+    \includegraphics{#3}
+    \vspace{0.5cm}
+    \begin{footnotesize}Fonte: #4\end{footnotesize}
+  \end{figure}
+}
+
+% Footnotesize helper for tables
+\newcommand{\FontTable}[1]{\vspace{-\baselineskip}\begin{footnotesize}#1\end{footnotesize}}
+
+% Hidden text (used in pre-textual blocks for vertical alignment)
+\newenvironment{invisible}{\color{white}}{}
+
+% Common math macros
+\newcommand{\PR}[1]{\ensuremath{\left[#1\right]}}
+\newcommand{\PC}[1]{\ensuremath{\left(#1\right)}}
+\newcommand{\chav}[1]{\ensuremath{\left\{#1\right\}}}
+\newcommand{\floor}[1]{\ensuremath{\left\lfloor #1\right\rfloor}}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Índice}
+\else
+  \newcommand\contentsname{Índice}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Lista de Figuras}
+\else
+  \newcommand\listfigurename{Lista de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Lista de Tabelas}
+\else
+  \newcommand\listtablename{Lista de Tabelas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabela}
+\else
+  \newcommand\tablename{Tabela}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listagem}
+\newcommand*\listoflistings{\listof{codelisting}{Lista de Listagens}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Título do Trabalho: Subtítulo Opcional em Letras Minúsculas},
+  pdfauthor={Vinicius Vazquez Moreira; , Robson (sobrenome); , Lucas (sobrenome)},
+  pdflang={pt-BR},
+  pdfkeywords={\xmpquote{Palavra-chave 1. Palavra-chave 2. Palavra-chave
+3.}},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Título do Trabalho: Subtítulo Opcional em Letras Minúsculas}
+\author{Vinicius Vazquez Moreira \and , Robson (sobrenome) \and , Lucas
+(sobrenome)}
+\date{}
+\begin{document}
+% =================================================================
+% before-body.tex — Pre-textual elements (ABNT NBR 14724)
+% All content is driven by YAML metadata. Optional fields are
+% wrapped in  and silently skipped when absent.
+% =================================================================
+
+% ---------------------------------------------------------------- Capa
+\thispagestyle{empty}
+\pagenumbering{roman}
+
+\begin{center}
+UNIVERSIDADE FEDERAL Do Paraná
+\end{center}
+
+\vspace{5.0cm}
+
+\begin{center}
+    \textbf{Título do Trabalho: Subtítulo Opcional em Letras Minúsculas}
+\end{center}
+
+\vspace{5.0cm}
+
+\begin{center}
+Vinicius Vazquez Moreira, Robson (sobrenome), Lucas (sobrenome)
+\end{center}
+
+\vspace{6cm}
+
+\begin{center}
+ORIENTADOR(A): Prof.~Dr.~Nome do Orientador.
+\end{center}
+
+\vspace{2cm}
+
+\begin{center}
+Curitiba -- PR
+
+Novembro -- 2026
+\end{center}
+
+\newpage
+
+% ------------------------------------------------------ Folha de aprovação
+\thispagestyle{empty}
+
+\begin{center}
+
+\end{center}
+
+\vspace{4.0cm}
+
+\begin{center}
+    \textbf{Título do Trabalho: Subtítulo Opcional em Letras Minúsculas}
+\end{center}
+
+\vspace{4.0cm}
+
+\begin{adjustwidth}{7.5cm}{0cm}
+    \justifying
+    Trabalho apresentado ao Programa de Pós-Graduação em {[}Área{]} da
+    {[}Instituição{]} como requisito parcial à obtenção do título de
+    {[}Mestre/Doutor{]} em {[}Área{]}.
+
+    \setlength{\parindent}{0pt}
+
+    Orientador: Prof.~Dr.~Nome do Orientador.
+\end{adjustwidth}
+
+\vspace{1.5cm}
+
+APROVADA: 01/01/2025
+
+\vspace{1.5cm}
+
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \rule{6cm}{0.4pt} \\
+    Prof.~Dr.~Nome do Examinador 1
+\end{minipage}%
+\hspace{0.05\textwidth}
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \rule{6cm}{0.4pt} \\
+    Prof.~Dr.~Nome do Examinador 2
+\end{minipage}
+
+\vspace{2.0cm}
+
+\centering
+\rule{6cm}{0.4pt} \\
+Nome do Orientador \\
+(Orientador)
+
+\vspace{2.0cm}
+
+\begin{center}
+Curitiba -- PR
+
+Novembro -- 2026
+\end{center}
+
+\newpage
+
+% --------------------------------------------- Folha de responsabilidade
+\thispagestyle{empty}
+
+\begin{invisible}.\end{invisible}
+
+\vspace{28\baselineskip}
+
+\textit{As opiniões expressas neste trabalho são de exclusiva responsabilidade do autor.}
+
+\newpage
+\pagestyle{fancy}
+
+% --------------------------------------------------------- Dedicatória
+\begin{invisible}.\end{invisible}
+
+\vspace{28\baselineskip}
+
+\begin{adjustwidth}{7.5cm}{0cm}
+    \justifying
+    \singlespacing
+    Dedico este trabalho a\ldots{}
+\end{adjustwidth}
+
+\newpage
+\pagestyle{fancy}
+
+% Cabeçalho centralizado para seções pré-textuais
+\newcommand{\presec}{%
+\titleformat{\section}[block]{\bfseries\filcenter}{}{1em}{}
+}
+\presec
+
+% --------------------------------------------------------- Agradecimento
+\section*{AGRADECIMENTOS}
+\justify
+
+Agradeço a\ldots{} {[}substitua por seus agradecimentos{]}.
+
+\newpage
+\pagestyle{fancy}
+
+% --------------------------------------------------------- Epígrafe
+
+% --------------------------------------------------------- Resumo
+\section*{RESUMO}
+
+\begin{spacing}{1.0}
+\justify
+
+\setlength{\parindent}{0pt}
+
+Insira aqui o resumo do trabalho (NBR 6028: 150--500 palavras para teses
+e dissertações, 100--250 para artigos). Apresente o objetivo, método,
+resultados e conclusões em um único parágrafo, em terceira pessoa.
+
+\vspace{1em}
+\textbf{Palavras-chave:} Palavra-chave 1. Palavra-chave 2. Palavra-chave
+3.
+
+\setlength{\parindent}{15pt}
+\end{spacing}
+
+\newpage
+\pagestyle{fancy}
+
+% --------------------------------------------------------- Abstract (opcional)
+\section*{ABSTRACT}
+
+\begin{spacing}{1.0}
+\justify
+
+\setlength{\parindent}{0pt}
+
+Insert the English abstract here. Mirror the structure of the Portuguese
+resumo: objective, method, results, conclusions.
+
+\vspace{1em}
+\textbf{Keywords:} Keyword 1. Keyword 2. Keyword 3.
+
+\setlength{\parindent}{15pt}
+\end{spacing}
+
+\newpage
+\pagestyle{fancy}
+
+% --------------------------------------------------------- Lista de figuras
+\renewcommand{\listfigurename}{LISTA DE FIGURAS}
+\listoffigures
+
+\newpage
+\pagestyle{fancy}
+
+% --------------------------------------------------------- Lista de tabelas
+\renewcommand{\listtablename}{LISTA DE TABELAS}
+\listoftables
+
+\newpage
+\pagestyle{fancy}
+
+% --------------------------------------------------------- Lista de siglas
+\begin{spacing}{1.5}
+\begin{center}\textbf{LISTA DE SIGLAS}\end{center}
+\vspace{1em}
+
+\begin{list}{}{%
+  \setlength{\labelwidth}{2.5cm}%
+  \setlength{\labelsep}{0.5cm}%
+  \setlength{\leftmargin}{3cm}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \renewcommand{\makelabel}[1]{#1\hfill}%
+}
+\item[ABNT] Associação Brasileira de Normas Técnicas
+\item[IBGE] Instituto Brasileiro de Geografia e Estatística
+\item[PIB] Produto Interno Bruto
+
+\end{list}
+\end{spacing}
+
+\newpage
+
+% --------------------------------------------------------- Sumário
+\renewcommand{\contentsname}{SUMÁRIO}
+\tableofcontents
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection.}{1em}{}
+\titleformat{\subsubsection}{\normalfont}{\thesubsubsection.}{1em}{}
+
+\newpage
+\pagenumbering{arabic}
+
+\pagestyle{fancy}
+\justify
+\onehalfspacing
+
+\section*{INTRODUÇÃO}\label{introduuxe7uxe3o}
+\addcontentsline{toc}{section}{INTRODUÇÃO}
+
+Esta é uma demonstração mínima do template \textbf{quarto-abnt}.
+Substitua o conteúdo deste arquivo pelo texto do seu trabalho. Os
+elementos pré-textuais (capa, folha de aprovação, resumo, listas,
+sumário) são gerados automaticamente a partir dos campos do YAML acima.
+
+A formatação ABNT está totalmente parametrizada nos arquivos
+\texttt{tex/before-body.tex} e \texttt{tex/doc-class.tex}. As citações
+seguem a NBR 10520 via o estilo CSL em \texttt{csl/abnt.csl}.
+
+\section{CAPÍTULO 1 --- REVISÃO DE
+LITERATURA}\label{capuxedtulo-1-revisuxe3o-de-literatura}
+
+\subsection{Citações no formato
+ABNT}\label{citauxe7uxf5es-no-formato-abnt}
+
+Citações indiretas no meio do texto: segundo Keynes
+(\citeproc{ref-keynes1936}{1936}), a moeda exerce papel central nas
+decisões econômicas. Quando o autor está entre parênteses, use a forma
+alternativa (\citeproc{ref-solow1956}{Solow, 1956}).
+
+Para citações com supressão do autor --- útil quando o nome já está no
+texto: como mostrou Krugman (\citeproc{ref-krugman1991}{1991}), retornos
+crescentes explicam a aglomeração espacial.
+
+\begin{quote}
+Citações longas (mais de 3 linhas) devem usar o ambiente
+\texttt{citacao}, com recuo de 4 cm da margem esquerda, fonte menor e
+espaçamento simples, conforme a NBR 10520.
+\end{quote}
+
+\subsection{Tabelas}\label{tabelas}
+
+\begin{table}
+
+\caption{\label{tbl-exemplo}Exemplo de tabela com kable}
+
+\centering{
+
+\begin{tabular}{lrl}
+\toprule
+Indicador & Valor & Fonte\\
+\midrule
+PIB per capita & 4.50e+04 & @ibge2022\\
+IDH & 7.65e-01 & PNUD\\
+Gini & 5.34e-01 & IBGE\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+A Tabela~\ref{tbl-exemplo} apresenta indicadores fictícios para
+demonstrar a formatação. Note o uso de \texttt{tbl-cap} no chunk e a
+referência cruzada \texttt{@tbl-exemplo} na prosa.
+
+\subsection{Figuras}\label{figuras}
+
+\begin{figure}[H]
+
+\caption{\label{fig-exemplo}Distribuição normal padrão (exemplo)}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-exemplo-1.pdf}}
+
+}
+
+\end{figure}%
+
+A Figura~\ref{fig-exemplo} ilustra a curva da distribuição normal.
+
+\section{CAPÍTULO 2 --- METODOLOGIA}\label{capuxedtulo-2-metodologia}
+
+Esta seção descreveria os procedimentos metodológicos. Use as seções
+para estruturar o conteúdo segundo a norma do seu programa.
+
+\subsection{Equações}\label{equauxe7uxf5es}
+
+A função densidade da distribuição normal é dada pela
+Equação~\ref{eq-normal}:
+
+\begin{equation}\protect\phantomsection\label{eq-normal}{
+f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+}\end{equation}
+
+\section{CAPÍTULO 3 --- RESULTADOS}\label{capuxedtulo-3-resultados}
+
+Apresente aqui os resultados, articulando texto, tabelas e figuras.
+
+\section*{CONSIDERAÇÕES FINAIS}\label{considerauxe7uxf5es-finais}
+\addcontentsline{toc}{section}{CONSIDERAÇÕES FINAIS}
+
+Síntese dos achados, limitações e agenda de pesquisa futura.
+
+\section*{REFERÊNCIAS}\label{referuxeancias}
+\addcontentsline{toc}{section}{REFERÊNCIAS}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{0}{1}
+\bibitem[\citeproctext]{ref-keynes1936}
+KEYNES, J. M. \textbf{The General Theory of Employment, Interest and
+Money}. London: Macmillan, 1936.
+
+\bibitem[\citeproctext]{ref-krugman1991}
+KRUGMAN, P. Increasing Returns and Economic Geography. Em:
+\textbf{Geography and Trade}. Cambridge, MA: MIT Press, 1991. p. 1--35.
+
+\bibitem[\citeproctext]{ref-solow1956}
+SOLOW, R. M. A Contribution to the Theory of Economic Growth.
+\textbf{The Quarterly Journal of Economics}, v. 70, n. 1, p. 65--94,
+1956.
+
+\end{CSLReferences}
+
+
+
+
+\end{document}
